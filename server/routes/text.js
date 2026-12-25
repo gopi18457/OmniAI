@@ -8,7 +8,7 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY
 });
 
-const MODEL = "gemini-3.1-8b-flash";
+const MODEL = "gemini-3.8-flash";
 router.post("/", async (req, res) => {
   try {
     const { messages, responseStyle = "balanced" } = req.body;
@@ -45,6 +45,8 @@ router.post("/", async (req, res) => {
         parts: [{ text: String(msg.content || "") }]
       }))
     ];
+
+    console.log("Gemini model selected:", MODEL);
 
     const response = await ai.models.generateContent({
       model: MODEL,
