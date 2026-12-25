@@ -1,0 +1,104 @@
+
+/* Main application layout */
+
+.app {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Sidebar */
+
+.sidebar {
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+  padding: 25px 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+/* Logo */
+
+.sidebar h2 {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--accent-color);
+  letter-spacing: 1px;
+}
+
+/* Navigation */
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Navigation links */
+
+.sidebar nav a {
+  text-decoration: none;
+  color: var(--text-secondary);
+
+  padding: 13px 15px;
+  border-radius: 8px;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  transition: 0.3s ease;
+}
+
+/* Hover effect */
+
+.sidebar nav a:hover {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Active link */
+
+.sidebar nav a.active {
+  background: var(--bg-primary);
+  color: var(--accent-color);
+  border-left: 3px solid var(--accent-color);
+}
+
+/* Main content */
+
+.main-content {
+  padding: 35px;
+  min-width: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar nav a {
+    padding: 10px;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+}
