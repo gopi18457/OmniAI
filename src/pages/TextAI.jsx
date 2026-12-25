@@ -144,7 +144,7 @@ async function handleSend() {
 
     // Call backend Text AI API
     const response = await fetch(
-      "http://localhost:5000/api/ai/text",
+      `${import.meta.env.VITE_API_URL}/api/ai/text`,
       {
         method: "POST",
         headers: {

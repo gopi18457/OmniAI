@@ -31,7 +31,7 @@ async function handleGenerate() {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/api/ai/image",
+     `${import.meta.env.VITE_API_URL}/api/ai/image`,
       {
         method: "POST",
         headers: {
